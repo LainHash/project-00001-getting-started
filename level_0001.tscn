@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bkvxg7u23aj6r"]
+
+[ext_resource type="PackedScene" uid="uid://c5hagkdup11ls" path="res://player.tscn" id="1_l4n8a"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jfbug"]
+size = Vector3(10, 0.1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l4n8a"]
+size = Vector3(10, 0.1, 10)
+
+[node name="Level_0001" type="Node3D" unique_id=297029474]
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1308756443]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1346062211]
+mesh = SubResource("BoxMesh_jfbug")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1141340909]
+shape = SubResource("BoxShape3D_l4n8a")
+
+[node name="Player" parent="." unique_id=264993241 instance=ExtResource("1_l4n8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5964072, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=155097002]
+transform = Transform3D(1, 0, 0, 0, -0.8387561, 0.5445073, 0, -0.5445073, -0.8387561, 0, 4.074627, -6.7819204)
