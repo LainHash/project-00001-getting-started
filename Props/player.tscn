@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c5hagkdup11ls"]
+
+[ext_resource type="Script" uid="uid://dfyuunyrn8lyn" path="res://Scripts/Player.cs" id="1_rad38"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4flbx"]
+size = Vector3(1.2, 0.65, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sh265"]
+size = Vector3(1, 0.1, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_onrkg"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.1
+
+[node name="Player" type="CharacterBody3D" unique_id=264993241]
+script = ExtResource("1_rad38")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=713385518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_4flbx")
+
+[node name="CharacterModel" type="Node3D" parent="." unique_id=988476620]
+
+[node name="Armature" type="Node3D" parent="CharacterModel" unique_id=1276155733]
+
+[node name="Skeleton3D" type="Skeleton3D" parent="CharacterModel/Armature" unique_id=2084673521]
+
+[node name="Body" type="MeshInstance3D" parent="CharacterModel/Armature/Skeleton3D" unique_id=1352689306]
+mesh = SubResource("BoxMesh_sh265")
+
+[node name="LFWheel" type="MeshInstance3D" parent="CharacterModel/Armature/Skeleton3D" unique_id=98889985]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.55, -0.1, 0.6)
+mesh = SubResource("CylinderMesh_onrkg")
+
+[node name="LBWheel" type="MeshInstance3D" parent="CharacterModel/Armature/Skeleton3D" unique_id=440803842]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.55, -0.1, -0.6)
+mesh = SubResource("CylinderMesh_onrkg")
+
+[node name="RFWheel" type="MeshInstance3D" parent="CharacterModel/Armature/Skeleton3D" unique_id=670159469]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.55, -0.1, 0.6)
+mesh = SubResource("CylinderMesh_onrkg")
+
+[node name="RBWheel" type="MeshInstance3D" parent="CharacterModel/Armature/Skeleton3D" unique_id=561895627]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.55, -0.1, -0.6)
+mesh = SubResource("CylinderMesh_onrkg")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1495931319]
+transform = Transform3D(-1, 2.8816226e-15, -8.742278e-08, -2.6230321e-08, 0.9539267, 0.3000399, 8.3394916e-08, 0.3000399, -0.9539267, 0, 4.456261, -6.9209323)

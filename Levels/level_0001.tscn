@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bkvxg7u23aj6r"]
 
-[ext_resource type="PackedScene" uid="uid://c5hagkdup11ls" path="res://player.tscn" id="1_l4n8a"]
+[ext_resource type="PackedScene" uid="uid://c5hagkdup11ls" path="res://Props/player.tscn" id="1_2y27n"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_jfbug"]
 size = Vector3(10, 0.1, 10)
@@ -18,7 +18,7 @@ mesh = SubResource("BoxMesh_jfbug")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=1141340909]
 shape = SubResource("BoxShape3D_l4n8a")
 
-[node name="Player" parent="." unique_id=264993241 instance=ExtResource("1_l4n8a")]
+[node name="Player" parent="." unique_id=264993241 instance=ExtResource("1_2y27n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5964072, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=155097002]
